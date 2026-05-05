@@ -1,8 +1,3 @@
-"""
-Playfair Cipher Implementation
-Uses a 5x5 grid derived from a keyword. Encrypts pairs of letters (digraphs).
-"""
-
 class PlayfairCipher:
     def __init__(self):
         self.grid = []
@@ -62,16 +57,6 @@ class PlayfairCipher:
         return prepared
     
     def encrypt(self, text, key):
-        """
-        Encrypts text using Playfair Cipher.
-        
-        Args:
-            text: The plaintext to encrypt
-            key: The keyword for grid generation
-        
-        Returns:
-            Encrypted text
-        """
         self._create_grid(key)
         prepared_text = self._prepare_text(text)
         
@@ -99,16 +84,6 @@ class PlayfairCipher:
         return result
     
     def decrypt(self, text, key):
-        """
-        Decrypts text encrypted with Playfair Cipher.
-        
-        Args:
-            text: The ciphertext to decrypt
-            key: The keyword used for encryption
-        
-        Returns:
-            Decrypted plaintext
-        """
         self._create_grid(key)
         text = text.upper().replace('J', 'I')
         

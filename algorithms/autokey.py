@@ -1,20 +1,5 @@
-"""
-Autokey Cipher Implementation
-Similar to Vigenère, but uses the plaintext itself as part of the key after the initial keyword.
-"""
-
 class AutokeyCipher:
     def encrypt(self, text, key):
-        """
-        Encrypts text using Autokey Cipher.
-        
-        Args:
-            text: The plaintext to encrypt
-            key: The initial keyword (the plaintext becomes the key after this)
-        
-        Returns:
-            Encrypted text
-        """
         key = key.upper()
         plaintext_clean = ''.join(c.upper() for c in text if c.isalpha())
         
@@ -45,16 +30,6 @@ class AutokeyCipher:
         return result
     
     def decrypt(self, text, key):
-        """
-        Decrypts text encrypted with Autokey Cipher.
-        
-        Args:
-            text: The ciphertext to decrypt
-            key: The initial keyword used for encryption
-        
-        Returns:
-            Decrypted plaintext
-        """
         key = key.upper()
         ciphertext_clean = ''.join(c.upper() for c in text if c.isalpha())
         
@@ -65,24 +40,18 @@ class AutokeyCipher:
         
         for char in text:
             if char.isalpha():
-                # Get the shift value from the current key
                 shift = ord(full_key[key_index]) - ord('A')
                 
-                # Determine if uppercase or lowercase
                 base = ord('A') if char.isupper() else ord('a')
                 
-                # Apply the reverse shift
                 decrypted = chr((ord(char) - base - shift) % 26 + base)
                 result += decrypted
                 plaintext_chars += decrypted.upper()
                 
-                # Expand the full key with the decrypted plaintext character
                 full_key += decrypted.upper()
                 
-                # Move to next key character
                 key_index += 1
             else:
-                # Keep non-alphabetic characters unchanged
                 result += char
         
         return result

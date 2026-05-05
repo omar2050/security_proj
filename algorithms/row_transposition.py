@@ -1,14 +1,5 @@
-"""
-Row Transposition Cipher Implementation
-Rearranges columns of text based on a numeric key sequence.
-"""
-
 class RowTranspositionCipher:
     def _parse_key(self, key):
-        """
-        Parse the key into a numeric sequence.
-        For example, '4312567' becomes [4, 3, 1, 2, 5, 6, 7]
-        """
         key_str = str(key).strip()
         key_list = [int(d) for d in key_str if d.isdigit()]
         

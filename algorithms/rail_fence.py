@@ -1,21 +1,5 @@
-"""
-Rail Fence Cipher Implementation
-Also known as Zigzag cipher. Text is written in a zigzag pattern across multiple rails
-and then read off row by row.
-"""
-
 class RailFenceCipher:
     def encrypt(self, text, key):
-        """
-        Encrypts text using Rail Fence Cipher.
-        
-        Args:
-            text: The plaintext to encrypt
-            key: The number of rails (integer)
-        
-        Returns:
-            Encrypted text
-        """
         try:
             rails = int(key)
         except (ValueError, TypeError):
@@ -53,16 +37,6 @@ class RailFenceCipher:
         return result
     
     def decrypt(self, text, key):
-        """
-        Decrypts text encrypted with Rail Fence Cipher.
-        
-        Args:
-            text: The ciphertext to decrypt
-            key: The number of rails used for encryption (integer)
-        
-        Returns:
-            Decrypted plaintext
-        """
         try:
             rails = int(key)
         except (ValueError, TypeError):

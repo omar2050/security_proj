@@ -1,21 +1,5 @@
-"""
-Vigenère Cipher Implementation
-Uses a keyword where each letter indicates a shift value. The keyword is repeated
-to match the length of the plaintext.
-"""
-
 class VigenereCipher:
     def encrypt(self, text, key):
-        """
-        Encrypts text using Vigenère Cipher.
-        
-        Args:
-            text: The plaintext to encrypt
-            key: The keyword (repeated to match text length)
-        
-        Returns:
-            Encrypted text
-        """
         key = key.upper()
         result = ""
         key_index = 0
@@ -41,16 +25,6 @@ class VigenereCipher:
         return result
     
     def decrypt(self, text, key):
-        """
-        Decrypts text encrypted with Vigenère Cipher.
-        
-        Args:
-            text: The ciphertext to decrypt
-            key: The keyword used for encryption
-        
-        Returns:
-            Decrypted plaintext
-        """
         key = key.upper()
         result = ""
         key_index = 0
