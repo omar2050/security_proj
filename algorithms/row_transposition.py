@@ -9,16 +9,6 @@ class RowTranspositionCipher:
         return key_list
     
     def encrypt(self, text, key):
-        """
-        Encrypts text using Row Transposition Cipher.
-        
-        Args:
-            text: The plaintext to encrypt
-            key: Numeric key sequence (e.g., '4312567')
-        
-        Returns:
-            Encrypted text
-        """
         key_list = self._parse_key(key)
         
         # Remove spaces and arrange text in rows
@@ -56,16 +46,6 @@ class RowTranspositionCipher:
         return result.strip()
     
     def decrypt(self, text, key):
-        """
-        Decrypts text encrypted with Row Transposition Cipher.
-        
-        Args:
-            text: The ciphertext to decrypt
-            key: Numeric key sequence used for encryption
-        
-        Returns:
-            Decrypted plaintext
-        """
         key_list = self._parse_key(key)
         num_cols = len(key_list)
         

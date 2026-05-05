@@ -1,9 +1,3 @@
-"""
-DES (Data Encryption Standard) Implementation
-A block cipher that encrypts 64-bit blocks using a 56-bit key (64 bits with parity).
-This is a simplified educational implementation.
-"""
-
 class DES:
     # Permutation tables for DES
     INITIAL_PERM = [
